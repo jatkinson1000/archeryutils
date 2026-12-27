@@ -106,6 +106,42 @@ The target features `max_score()` and `min_score()` methods:
             f"and min score {target.min_score()}.",
         )
 
+Choosing a scoring system
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Match the scores on your face from the centre outwards. If two rows have the
+same scores, compare the ring diameters. For example, on an 80 cm face the
+10-ring measures 8 cm across for ``10_zone`` and 4 cm for ``10_zone_compound``.
+With ``11_zone``, that inner 4 cm scores 11 and the rest of the 8 cm scores 10.
+
+For a reduced face, pass the **full** diameter to :py:class:`~archeryutils.Target`.
+For example, the outermost ring of ``mycompound720target`` above scores 5 and
+measures 48 cm across (60% of 80 cm).
+
+.. csv-table::
+    :header: "Scoring system", "Scores (centre outwards)", "Diameters (% of full face)"
+
+    ``5_zone``, "9, 7, 5, 3, 1", "20, 40, 60, 80, 100"
+    ``10_zone``, "10, 9, 8, 7, 6, 5, 4, 3, 2, 1", "10, 20, 30, 40, 50, 60, 70, 80, 90, 100"
+    ``10_zone_compound``, "10, 9, 8, 7, 6, 5, 4, 3, 2, 1", "5, 20, 30, 40, 50, 60, 70, 80, 90, 100"
+    ``10_zone_6_ring``, "10, 9, 8, 7, 6, 5", "10, 20, 30, 40, 50, 60"
+    ``10_zone_5_ring``, "10, 9, 8, 7, 6", "10, 20, 30, 40, 50"
+    ``10_zone_5_ring_compound``, "10, 9, 8, 7, 6", "5, 20, 30, 40, 50"
+    ``11_zone``, "11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1", "5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100"
+    ``11_zone_6_ring``, "11, 10, 9, 8, 7, 6, 5", "5, 10, 20, 30, 40, 50, 60"
+    ``11_zone_5_ring``, "11, 10, 9, 8, 7, 6", "5, 10, 20, 30, 40, 50"
+    ``WA_field``, "6, 5, 4, 3, 2, 1", "10, 20, 40, 60, 80, 100"
+    ``IFAA_field``, "5, 4, 3", "20, 60, 100"
+    ``IFAA_field_expert``, "5, 4, 3, 2, 1", "20, 40, 60, 80, 100"
+    ``AA_national_field``, "5, 4, 3, 2, 1", "20, 40, 60, 80, 100"
+    ``Worcester``, "5, 4, 3, 2, 1", "20, 40, 60, 80, 100"
+    ``Worcester_2_ring``, "5, 4", "20, 40"
+    ``Beiter_hit_miss``, "1", "100"
+
+The reduced ``11_zone`` faces include an extra scoring area for the 11.
+If no row matches, use :py:meth:`~archeryutils.Target.from_face_spec` as
+shown above to create a ``Custom`` target.
+
 Pass
 ----
 
